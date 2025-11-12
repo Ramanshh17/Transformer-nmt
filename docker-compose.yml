@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  transformer:
+    build: .
+    container_name: transformer-nmt
+    volumes:
+      - ./data:/app/data
+      - ./checkpoints:/app/checkpoints
+      - ./logs:/app/logs
+      - ./runs:/app/runs
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+    runtime: nvidia
+    shm_size: '8gb'
+    stdin_open: true
+    tty: true
